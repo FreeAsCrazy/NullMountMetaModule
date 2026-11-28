@@ -1,0 +1,7 @@
+id=NullMountMetaModule
+name=NullMountMetaModule
+version=0.1
+versionCode=1
+metamodule=true
+author=NullMount
+description=APatch 元模块：以 VFS 路径重定向实现模块文件的随时热更新注入，不暴露mount痕迹；包含 KPM、nm CLI 和 WebUI，开机自动加载KPM模块NullMount，KPM模块可独立。

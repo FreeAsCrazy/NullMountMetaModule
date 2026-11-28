@@ -1,0 +1,12 @@
+*.kpm
+*.zip
+*.o
+*.o.tmp
+.test*
+.t[0-9]*
+.u[0-9]*
+.m[0-9]*
+.virtual*
+.modtest
+.modview
+.hpid
