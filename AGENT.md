@@ -31,15 +31,15 @@ NullMount 同时是三样东西：
 
 | 项目 | 值 |
 |---|---|
-| 模块 id / 目录名 | `NullMount` |
-| `module.prop` | `id=NullMount`、`version=0.1`、`metamodule=true` |
+| 模块 id / 目录名 | `NullMountMetaModule` |
+| `module.prop` | `id=NullMountMetaModule`、`version=0.1`、`metamodule=true` |
 | KPM 目录 | `/data/adb/ap/kpm/NullMount/` |
 | KPM 文件名 | `NullMount.kpm`（必须与目录同名） |
 | KPM 内部名/版本 | `KPM_NAME("NullMount")` / `KPM_VERSION("0.1")` |
 | 控制节点 | `/proc/NullMount`（0600，仅 root） |
-| 模块安装目录 | `/data/adb/modules/NullMount` |
-| 运行数据目录 | `/data/adb/modules_config/NullMount` |
-| CLI 入口 | 模块内 `/data/adb/modules/NullMount/bin/nm`（不创建全局链接） |
+| 模块安装目录 | `/data/adb/modules/NullMountMetaModule` |
+| 运行数据目录 | `/data/adb/modules_config/NullMountMetaModule` |
+| CLI 入口 | 模块内 `/data/adb/modules/NullMountMetaModule/bin/nm`（不创建全局链接） |
 | 版本输出 | `1 0.1`（协议号 + KPM 版本） |
 | ZIP 产物 | `NullMount_0.1-apm.zip` |
 
@@ -59,7 +59,7 @@ NullMount 同时是三样东西：
 
 ```text
 Dirty/
-├── NullMount/                     ← 本仓库
+├── NullMountMetaModule/           ← 本仓库
 │   ├── README.md                  ← 人类短文档
 │   ├── AGENT.md                   ← 本文
 │   ├── termux-build-apm.sh        ← 生成 APatch 元模块 ZIP
@@ -139,7 +139,7 @@ pkg install clang binutils zip python3
 ### 3.1 构建 KPM
 
 ```sh
-cd /data/data/com.termux/files/home/my/Dirty/NullMount
+cd /data/data/com.termux/files/home/my/Dirty/NullMountMetaModule
 ./apm/kpm/termux-build-kpm.sh
 # 产物：apm/kpm/NullMount_0.1.kpm
 ```
@@ -213,16 +213,16 @@ apm/webroot/**              -> webroot/**
 5. 检查：
 
 ```sh
-ls -l /data/adb/modules/NullMount/bin/nm
-ls -ld /data/adb/modules_config/NullMount
+ls -l /data/adb/modules/NullMountMetaModule/bin/nm
+ls -ld /data/adb/modules_config/NullMountMetaModule
 ls -l /data/adb/ap/kpm/NullMount/NullMount.kpm
 su -c 'test ! -e /data/adb/ap/bin/nm && echo "global nm absent"'
 su -c 'cat /proc/NullMount'          # 存在
-su -c '/data/adb/modules/NullMount/bin/nm version'           # 1 0.1
-su -c '/data/adb/modules/NullMount/bin/nm module list --json' # 合法 JSON
+su -c '/data/adb/modules/NullMountMetaModule/bin/nm version'           # 1 0.1
+su -c '/data/adb/modules/NullMountMetaModule/bin/nm module list --json' # 合法 JSON
 ```
 
-下文 `nm` 均指 `/data/adb/modules/NullMount/bin/nm`。
+下文 `nm` 均指 `/data/adb/modules/NullMountMetaModule/bin/nm`。
 
 ### 3.5 安装后验收
 
@@ -335,9 +335,9 @@ DATA=${NM_DATA:-/data/adb/modules_config/$MODID}
 正常安装后：
 
 ```text
-MODID = NullMount
-DATA  = /data/adb/modules_config/NullMount
-CACHE = /data/adb/modules_config/NullMount/modules
+MODID = NullMountMetaModule
+DATA  = /data/adb/modules_config/NullMountMetaModule
+CACHE = /data/adb/modules_config/NullMountMetaModule/modules
 ```
 
 测试时可覆盖：
@@ -470,8 +470,8 @@ flock -n 0
 ### 6.1 `common.sh`
 
 ```sh
-NM_ID="NullMount"
-NM_DATA="/data/adb/modules_config/NullMount"
+NM_ID="NullMountMetaModule"
+NM_DATA="/data/adb/modules_config/NullMountMetaModule"
 KPM_PROC="/proc/NullMount"
 LOADER="$MODDIR/bin/nm"
 BOOT_SEMAPHORE="$NM_DATA/.booting"
@@ -521,7 +521,7 @@ BASE_DESC="..."
 8. `mkdir -p /data/adb/ap/kpm/NullMount`；
    `cp kpm/NullMount_0.1.kpm → NullMount.kpm`。
 9. `rm -rf "$MODPATH/kpm"`（不把 KPM 源包留在模块目录）。
-10. `mkdir -p /data/adb/modules_config/NullMount`，删除旧 `.booting`。
+10. `mkdir -p /data/adb/modules_config/NullMountMetaModule`，删除旧 `.booting`。
 11. 删除旧版 `/data/adb/ap/bin/nm`；新版本不再创建全局链接。
 12. 提示重启。
 
@@ -558,7 +558,7 @@ APatch 的顺序（`event.rs`）：
 
 `service.sh`：
 
-- 读取 `/data/adb/modules_config/NullMount/.exclusion_list.json`，用
+- 读取 `/data/adb/modules_config/NullMountMetaModule/.exclusion_list.json`，用
   `grep -o '"uid":"[0-9]*"'` 提取 UID，执行 `nm uid add <uids...>`。
 - 若存在 `.block_isolated_uids`，执行 `nm uid block_isolated on`。
 - 开机时 KPM 的 UID 例外表为空，所以必须在 service 阶段重新应用。
@@ -585,7 +585,7 @@ ui_print "- Installation complete"
 ### 6.5 `uninstall.sh`
 
 ```sh
-rm -rf /data/adb/modules_config/NullMount /data/adb/ap/kpm/NullMount
+rm -rf /data/adb/modules_config/NullMountMetaModule /data/adb/ap/kpm/NullMount
 rm -f /data/adb/ap/bin/nm /data/adb/ksu/bin/nm
 ```
 
@@ -597,11 +597,11 @@ APatch 的卸载请求只在当前模块目录写 `remove` 标记，而 KPM 自�
 在 `prune_modules`/`uninstall.sh` 之前。KPM 初始化会检查：
 
 ```text
-/data/adb/modules/NullMount/remove
+/data/adb/modules/NullMountMetaModule/remove
 ```
 
 存在卸载标记时拒绝加载，避免出现“文件已删除但 KPM 仍在内核里”的残留。
-若 `modules_update/NullMount` 中存在新版本，视为重装，允许加载。
+若 `modules_update/NullMountMetaModule` 中存在新版本，视为重装，允许加载。
 
 ### 6.6 bootloop/disable
 
@@ -610,7 +610,7 @@ APatch 的卸载请求只在当前模块目录写 `remove` 标记，而 KPM 自�
 - 下次启动若 `.booting` 存在且 boot_id 不同 → 判定 bootloop →
   `disable_module`。
 - 用户可在 WebUI 打开/关闭安全模式（`$NM_DATA/disable`）。
-- 手动恢复：删除 `/data/adb/modules_config/NullMount/disable`（必要时也删 `.booting`），
+- 手动恢复：删除 `/data/adb/modules_config/NullMountMetaModule/disable`（必要时也删 `.booting`），
   重启。
 
 ---
@@ -640,7 +640,7 @@ APatch 的卸载请求只在当前模块目录写 `remove` 标记，而 KPM 自�
 
 ```js
 const MOD_DIR = "/data/adb/modules";
-const NM_MODULE_ID = "NullMount";
+const NM_MODULE_ID = "NullMountMetaModule";
 const NM_DATA = `/data/adb/modules_config/${NM_MODULE_ID}`;
 const NM_BIN = `/data/adb/modules/${NM_MODULE_ID}/bin/nm`;
 ```
@@ -672,11 +672,11 @@ WebUI 依赖的输出格式（表中 `nm` 指模块内 `bin/nm`）：
 状态文件：
 
 ```text
-/data/adb/modules_config/NullMount/disable
-/data/adb/modules_config/NullMount/.exclusion_list.json
-/data/adb/modules_config/NullMount/.block_isolated_uids
-/data/adb/modules_config/NullMount/theme.json
-/data/adb/modules_config/NullMount/dump_rules
+/data/adb/modules_config/NullMountMetaModule/disable
+/data/adb/modules_config/NullMountMetaModule/.exclusion_list.json
+/data/adb/modules_config/NullMountMetaModule/.block_isolated_uids
+/data/adb/modules_config/NullMountMetaModule/theme.json
+/data/adb/modules_config/NullMountMetaModule/dump_rules
 ```
 
 修改 WebUI 时保持这些路径与 `common.sh`、`nm.sh` 一致。
@@ -708,7 +708,7 @@ WebUI 依赖的输出格式（表中 `nm` 指模块内 `bin/nm`）：
 ## 10. 测试
 
 ```sh
-cd /data/data/com.termux/files/home/my/Dirty/NullMount
+cd /data/data/com.termux/files/home/my/Dirty/NullMountMetaModule
 python3 tests/nm_regress.py
 ```
 
@@ -739,7 +739,7 @@ NM_TMP=/path/to/writable/tmp
 | `error: rule add failed` | 路径/父目录/循环/上限/xattr 不合法 | 先建父目录或改为整目录重定向；检查日志 |
 | 模块不出现在 WebUI | 无分区目录 / module.prop 缺失 / 是元模块自身 | 检查模块目录结构；`hasInjectable` 只看分区目录 |
 | fileCount 仍 > 0 | 缓存未清 | `rule clear` 不清缓存；重新 load/unload 或清 `$DATA/modules` |
-| 开机后模块被禁用 | bootloop 检测 | 看 `/data/adb/modules_config/NullMount/disable`、`.booting`、`dmesg` |
+| 开机后模块被禁用 | bootloop 检测 | 看 `/data/adb/modules_config/NullMountMetaModule/disable`、`.booting`、`dmesg` |
 | `nm` 用错缓存目录 | 通过自定义符号链接调用且未解析 | 确认 `readlink -f` 存在；`nm.sh` 已处理 |
 | 卸载一直等待 | 有进程持有被重定向 fd | 结束进程或重启 |
 | WebUI 状态 inactive | `NM_BIN` 路径错 / version 为空 | 检查模块目录和 `bin/nm` 权限 |
@@ -779,7 +779,7 @@ NM_TMP=/path/to/writable/tmp
 ## 13. 常用命令速查
 
 ```sh
-cd /data/data/com.termux/files/home/my/Dirty/NullMount
+cd /data/data/com.termux/files/home/my/Dirty/NullMountMetaModule
 
 # 构建
 ./apm/kpm/termux-build-kpm.sh
@@ -794,7 +794,7 @@ su -c 'printf "rule list --json\n" > /proc/NullMount; cat /proc/NullMount'
 su -c 'printf "clear all\n" > /proc/NullMount; cat /proc/NullMount'
 
 # CLI（不再提供全局 nm 命令）
-NM=/data/adb/modules/NullMount/bin/nm
+NM=/data/adb/modules/NullMountMetaModule/bin/nm
 $NM version
 $NM rule add /system/etc/hosts /data/local/tmp/hosts
 $NM rule add --whiteout /system/etc/secret

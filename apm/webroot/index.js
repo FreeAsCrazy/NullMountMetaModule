@@ -153,7 +153,7 @@ function renderLanguagePicker() {
 
 // Constants & Helpers
 const MOD_DIR = "/data/adb/modules";
-const NM_MODULE_ID = "NullMount";
+const NM_MODULE_ID = "NullMountMetaModule";
 const NM_DATA = `/data/adb/modules_config/${NM_MODULE_ID}`;
 const NM_BIN = `/data/adb/modules/${NM_MODULE_ID}/bin/nm`;
 const FILES = { disable: `${NM_DATA}/disable`, exclusions: `${NM_DATA}/.exclusion_list.json`, isolated: `${NM_DATA}/.block_isolated_uids`, theme: `${NM_DATA}/theme.json`, dump_rules: `${NM_DATA}/dump_rules` };

@@ -80,7 +80,7 @@ nm_regress.py
 ### 3.1 Termux
 
 ```sh
-cd /data/data/com.termux/files/home/my/Dirty/NullMount/tests/supercall
+cd /data/data/com.termux/files/home/my/Dirty/NullMountMetaModule/tests/supercall
 ./termux-build.sh
 # 等价于：cc -O2 -Wall -Wextra -s -o supercall helper.c
 ```
@@ -130,7 +130,7 @@ readelf -l supercall | grep interpreter
 ### 4.1 加载
 
 ```sh
-cd /data/data/com.termux/files/home/my/Dirty/NullMount/tests/supercall
+cd /data/data/com.termux/files/home/my/Dirty/NullMountMetaModule/tests/supercall
 
 su -c './supercall load ../../apm/kpm/NullMount_0.1.kpm'
 # module loaded
@@ -390,7 +390,7 @@ SC = os.environ.get("NM_SUPERCALL") or os.path.join(D, "tests", "supercall", "su
 手动复现：
 
 ```sh
-cd /data/data/com.termux/files/home/my/Dirty/NullMount
+cd /data/data/com.termux/files/home/my/Dirty/NullMountMetaModule
 
 tests/supercall/supercall load apm/kpm/NullMount_0.1.kpm
 python3 tests/nm_regress.py
@@ -496,14 +496,14 @@ readelf -l supercall | grep interpreter
 ## 14. 从零验收
 
 ```sh
-cd /data/data/com.termux/files/home/my/Dirty/NullMount/tests/supercall
+cd /data/data/com.termux/files/home/my/Dirty/NullMountMetaModule/tests/supercall
 
 # 1. 构建到临时目录
 OUT=/data/data/com.termux/files/usr/tmp/supercall-check ./termux-build.sh
 file /data/data/com.termux/files/usr/tmp/supercall-check
 
 # 2. 使用仓库二进制加载
-cd /data/data/com.termux/files/home/my/Dirty/NullMount
+cd /data/data/com.termux/files/home/my/Dirty/NullMountMetaModule
 tests/supercall/supercall load apm/kpm/NullMount_0.1.kpm
 # 期望：module loaded
 

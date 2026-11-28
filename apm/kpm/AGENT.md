@@ -101,14 +101,14 @@ su -c './supercall unload NullMount'
 初始化时会检查 APatch 的卸载标记：
 
 ```text
-/data/adb/modules/NullMount/remove
+/data/adb/modules/NullMountMetaModule/remove
 ```
 
 当前 APatch 的 `uninstall_module` 只会创建这个当前模块目录下的标记。
 
 存在 `remove` 时 KPM 返回失败并拒绝加载。原因是 APatch 先触发 KPM 自动
 加载，之后才执行 `prune_modules`/`uninstall.sh`；只在卸载脚本里删除文件
-来不及阻止本次启动加载。若 `modules_update/NullMount` 中存在新版本，
+来不及阻止本次启动加载。若 `modules_update/NullMountMetaModule` 中存在新版本，
 则视为重装，允许加载。
 
 ## 初始化预设
@@ -209,7 +209,7 @@ printf '%s\n' 'clear all' > /proc/NullMount
   不创建全局 `nm` 符号链接。
 - KernelPatch 在 post-fs-data 前按 `<id>/<id>.kpm` 自动加载。
 - `metamount.sh` 在 KPM 就绪后遍历模块树，调用 `nm module load`。
-- WebUI 数据目录 `/data/adb/modules_config/NullMount`。
+- WebUI 数据目录 `/data/adb/modules_config/NullMountMetaModule`。
 
 详细构建/适配见仓库根 [`../../AGENT.md`](../../AGENT.md)。
 

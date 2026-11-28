@@ -33,7 +33,7 @@ ZIP，再重启。
 常用命令：
 
 ```sh
-NM=/data/adb/modules/NullMount/bin/nm
+NM=/data/adb/modules/NullMountMetaModule/bin/nm
 $NM version
 $NM rule add /system/etc/hosts /data/local/tmp/hosts
 $NM rule add --whiteout /system/etc/secret
@@ -43,8 +43,8 @@ $NM rule del /system/etc/hosts
 
 UID：不带选项 = 所有 UID；`--uid N`；`--uid-range A-B`；`--uid-range all`。
 
-安装位置：模块 `/data/adb/modules/NullMount`，KPM
-`/data/adb/ap/kpm/NullMount/NullMount.kpm`，数据 `/data/adb/modules_config/NullMount`。
+安装位置：模块 `/data/adb/modules/NullMountMetaModule`，KPM
+`/data/adb/ap/kpm/NullMount/NullMount.kpm`，数据 `/data/adb/modules_config/NullMountMetaModule`。
 
 数据目录递归创建，已存在则保留；卸载只删除 `NullMount` 子目录，不删除
 `modules_config` 父目录。`nm` 不建全局链接，使用上面的 `$NM` 完整路径。

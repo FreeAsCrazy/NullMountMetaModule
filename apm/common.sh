@@ -1,7 +1,7 @@
 #!/system/bin/sh
-# Shared functions for NullMount's APatch metamodule scripts.
+# Shared functions for NullMountMetaModule's APatch metamodule scripts.
 
-NM_ID="NullMount"
+NM_ID="NullMountMetaModule"
 NM_DATA="/data/adb/modules_config/$NM_ID"
 KPM_PROC="/proc/NullMount"
 LOADER="$MODDIR/bin/nm"
@@ -10,9 +10,9 @@ DUMP_RULES_FLAG="$NM_DATA/dump_rules"
 PROP_FILE="$MODDIR/module.prop"
 BASE_DESC="APatch 元模块：以 VFS 路径重定向实现模块文件的随时热更新注入，不暴露mount痕迹；包含 KPM、nm CLI 和 WebUI，开机自动加载KPM模块NullMount，KPM模块可独立。"
 
-klog()      { echo "<6>NullMount: $*" > /dev/kmsg; }
-klogwarn()  { echo "<4>NullMount: $*" > /dev/kmsg; }
-klogerr()   { echo "<3>NullMount: $*" > /dev/kmsg; }
+klog()      { echo "<6>NullMountMetaModule: $*" > /dev/kmsg; }
+klogwarn()  { echo "<4>NullMountMetaModule: $*" > /dev/kmsg; }
+klogerr()   { echo "<3>NullMountMetaModule: $*" > /dev/kmsg; }
 
 try() {
     local out
@@ -75,7 +75,7 @@ bootloop_check() {
             return 1
         fi
     else
-        klog "NullMount module boot log started"
+        klog "NullMountMetaModule module boot log started"
         echo "$current" > "$BOOT_SEMAPHORE"
     fi
 
@@ -84,7 +84,7 @@ bootloop_check() {
 }
 
 dump_all_rules_logcat() {
-    log -t NullMount -p i "rules dump started (triggered $*)"
+    log -t NullMountMetaModule -p i "rules dump started (triggered $*)"
 
     "$LOADER" rule list 2>&1 | {
         buf=""
@@ -92,14 +92,14 @@ dump_all_rules_logcat() {
         while IFS= read -r line; do
             [ -n "$line" ] || continue
             if [ -n "$buf" ] && [ $(( ${#buf} + ${#line} + 3 )) -gt 900 ]; then
-                log -t NullMount -p i "$buf"
+                log -t NullMountMetaModule -p i "$buf"
                 buf="$line"
             else
                 buf="${buf:+$buf ; }$line"
             fi
             n=$((n + 1))
         done
-        [ -n "$buf" ] && log -t NullMount -p i "$buf"
-        log -t NullMount -p i "rules dump end (total $n rules)"
+        [ -n "$buf" ] && log -t NullMountMetaModule -p i "$buf"
+        log -t NullMountMetaModule -p i "rules dump end (total $n rules)"
     }
 }

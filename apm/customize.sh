@@ -41,7 +41,7 @@ wait_volume_key() {
 }
 
 if [ "$APATCH" != "true" ] && ! command -v apd >/dev/null 2>&1 && [ ! -x /data/adb/ap/bin/apd ]; then
-  abort "! NullMount 是 APatch 元模块，请使用 APatch 安装"
+  abort "! NullMountMetaModule 是 APatch 元模块，请使用 APatch 安装"
 fi
 
 # APatch 11282 是首个包含 KPM 安装管理并内置 KernelPatch 0.13.9 的版本。
@@ -85,7 +85,7 @@ fi
 if [ -d /data/adb/modules/nomount ]; then
   ui_print "! 仍检测到 NoMount。"
   ui_print "! APatch 只允许一个元模块。"
-  ui_print "! 请先卸载 NoMount，重启后再安装 NullMount。"
+  ui_print "! 请先卸载 NoMount，重启后再安装 NullMountMetaModule。"
   abort "! 元模块冲突"
 fi
 
@@ -117,7 +117,7 @@ cp -f "$MODPATH/kpm/NullMount_0.1.kpm" "$KPM_DIR/NullMount.kpm"
 set_perm "$KPM_DIR/NullMount.kpm" 0 0 0644
 rm -rf "$MODPATH/kpm"
 
-NM_DATA="/data/adb/modules_config/NullMount"
+NM_DATA="/data/adb/modules_config/NullMountMetaModule"
 mkdir -p "$NM_DATA"
 rm -f "$NM_DATA/.booting"
 

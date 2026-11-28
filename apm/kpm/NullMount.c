@@ -66,7 +66,7 @@
 #define NM_ENOTTY 25
 
 #define NM_STATE_MAGIC 0x4e4d5354U
-#define NM_GUARD_PREFIX "/data/data/com.termux/files/home/my/Dirty/NullMount/"
+#define NM_GUARD_PREFIX "/data/data/com.termux/files/home/my/Dirty/NullMountMetaModule/"
 
 #define NM_MAX_RULES 8192
 #define NM_MAX_TOTAL 8192
@@ -5747,10 +5747,10 @@ static int nm_path_present(const char *path)
 static int nm_uninstall_pending(void)
 {
     /* APatch 先加载 KPM、后执行卸载；有 remove 标记时拒绝加载。 */
-    if (nm_path_present("/data/adb/modules_update/NullMount"))
+    if (nm_path_present("/data/adb/modules_update/NullMountMetaModule"))
         return 0;
 
-    return nm_path_present("/data/adb/modules/NullMount/remove");
+    return nm_path_present("/data/adb/modules/NullMountMetaModule/remove");
 }
 
 #ifndef NM_GUARDED

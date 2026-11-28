@@ -5,7 +5,7 @@
 UID 0 的同时，把 real UID 切成管理器 UID。
 
 ```sh
-cd /data/data/com.termux/files/home/my/Dirty/NullMount/tests/supercall
+cd /data/data/com.termux/files/home/my/Dirty/NullMountMetaModule/tests/supercall
 ./termux-build.sh
 su -c './supercall load ../../apm/kpm/NullMount_0.1.kpm'
 su -c './supercall unload NullMount'

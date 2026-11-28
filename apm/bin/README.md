@@ -2,7 +2,7 @@
 
 `apm/bin/nm.sh` 是 NullMount 的用户态命令入口，用 shell 实现 NoMount 的
 命令面。打包时改名为 `bin/nm`；安装后通过
-`/data/adb/modules/NullMount/bin/nm` 调用，不创建全局符号链接。
+`/data/adb/modules/NullMountMetaModule/bin/nm` 调用，不创建全局符号链接。
 
 它与内核的唯一通道是 `/proc/NullMount`：写入命令行，读回输出，检查
 `error:`。模块脚本和 WebUI 也使用同一个入口。
@@ -12,9 +12,9 @@
 ```text
 源文件        apm/bin/nm.sh
 ZIP 内        bin/nm
-模块内        /data/adb/modules/NullMount/bin/nm
+模块内        /data/adb/modules/NullMountMetaModule/bin/nm
 全局命令      无（使用完整路径，或自行设置别名）
-数据/缓存     /data/adb/modules_config/NullMount/modules/<id>.paths|.count
+数据/缓存     /data/adb/modules_config/NullMountMetaModule/modules/<id>.paths|.count
 ```
 
 脚本用 `readlink -f "$0"` 兼容显式符号链接，再按模块目录推导模块 id；因此
@@ -23,7 +23,7 @@ ZIP 内        bin/nm
 ## 命令
 
 ```sh
-NM=/data/adb/modules/NullMount/bin/nm
+NM=/data/adb/modules/NullMountMetaModule/bin/nm
 
 $NM version
 $NM rule add <vpath> <rpath>
@@ -78,7 +78,7 @@ WebUI 依赖 stderr 中的 `nm_load_status=0/1` 和 `nm_unload_status=0/1`，
 ```sh
 NM_PROC=/proc/NullMount
 NM_MODULES_DIR=/data/adb/modules
-NM_DATA=/data/adb/modules_config/NullMount
+NM_DATA=/data/adb/modules_config/NullMountMetaModule
 ```
 
 测试时可用于隔离临时目录。
