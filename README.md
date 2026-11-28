@@ -7,7 +7,7 @@
 
 什么东西呢？
 自用的APM模块，参考nomount
-termux-build-apm.sh直接构建出NullMount_0.1-apm.zip
+termux-build-apm.sh直接构建出NullMountMetaModule_0.1-apm.zip
 
 凑合看，懒得写↓↓↓
 
@@ -22,7 +22,7 @@ APatch 元模块 + 自研 KPM：不做 mount，直接把 VFS 路径重定向到�
 ./termux-build-apm.sh
 ```
 
-产物：`NullMount_0.1-apm.zip`。需要 APatch **11282+** 且 KernelPatch
+产物：`NullMountMetaModule_0.1-apm.zip`。需要 APatch **11282+** 且 KernelPatch
 **0.13.6+**（当前 APatch 11282 内置 KernelPatch 0.13.9）。安装前先卸载
 NoMount 并重启（APatch 只允许一个元模块），然后在 APatch 管理器中安装
 ZIP，再重启。

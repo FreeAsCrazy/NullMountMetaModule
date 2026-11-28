@@ -199,7 +199,7 @@ printf '%s\n' 'clear all' > /proc/NullMount
 ## APatch 元模块
 
 `apm/` 是完整模块目录；`termux-build-apm.sh` 生成
-`NullMount_0.1-apm.zip`，包含 `bin/nm`、`kpm/NullMount_0.1.kpm` 和
+`NullMountMetaModule_0.1-apm.zip`，包含 `bin/nm`、`kpm/NullMount_0.1.kpm` 和
 `webroot/`。
 
 - 安装要求 APatch >= **11282** 且 KernelPatch >= **0.13.6**（hex

@@ -1,8 +1,8 @@
 #!/system/bin/sh
-# 构建 NullMount 的 APatch 元模块 ZIP。
+# 构建 NullMountMetaModule 的 APatch 元模块 ZIP。
 #
 # 源目录：apm/（对标 nomount/module/，本身就是成品布局）
-# 产物：  <repo>/NullMount_0.1-apm.zip
+# 产物：  <repo>/NullMountMetaModule_0.1-apm.zip
 #
 # 打包规则：
 #   * apm/*.sh / module.prop 原样放入 ZIP 根
@@ -14,7 +14,7 @@ set -eu
 cd "$(dirname "$0")"
 root=$(pwd)
 src="$root/apm"
-out="$root/NullMount_0.1-apm.zip"
+out="$root/NullMountMetaModule_0.1-apm.zip"
 stage="$root/.apm-build"
 
 rm -rf "$stage"

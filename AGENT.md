@@ -41,7 +41,7 @@ NullMount 同时是三样东西：
 | 运行数据目录 | `/data/adb/modules_config/NullMountMetaModule` |
 | CLI 入口 | 模块内 `/data/adb/modules/NullMountMetaModule/bin/nm`（不创建全局链接） |
 | 版本输出 | `1 0.1`（协议号 + KPM 版本） |
-| ZIP 产物 | `NullMount_0.1-apm.zip` |
+| ZIP 产物 | `NullMountMetaModule_0.1-apm.zip` |
 
 其他不变量：
 
@@ -176,7 +176,7 @@ SuperCall 的构建、认证和参数见
 
 ```sh
 ./termux-build-apm.sh
-# 产物：NullMount_0.1-apm.zip
+# 产物：NullMountMetaModule_0.1-apm.zip
 ```
 
 打包白名单：
@@ -207,7 +207,7 @@ apm/webroot/**              -> webroot/**
    `/data/adb/ap/kpm`。安装器不导出 `KERNELPATCH_VERSION`，`customize.sh`
    会从 `/data/adb/ap/log/dmesg.log` 的 `KP KernelPatch Version:` 读取。
 2. 卸载 NoMount，重启。
-3. APatch 管理器 → 安装 `NullMount_0.1-apm.zip`；按提示在 10 秒内依次
+3. APatch 管理器 → 安装 `NullMountMetaModule_0.1-apm.zip`；按提示在 10 秒内依次
    按音量+、音量-、音量+，任一超时会取消安装。
 4. 重启（让 KernelPatch 加载 KPM）。
 5. 检查：
@@ -685,7 +685,7 @@ WebUI 依赖的输出格式（表中 `nm` 指模块内 `bin/nm`）：
 
 ## 9. 打包规则（`termux-build-apm.sh`）
 
-- 源目录固定 `apm/`，产物固定仓库根 `NullMount_0.1-apm.zip`。
+- 源目录固定 `apm/`，产物固定仓库根 `NullMountMetaModule_0.1-apm.zip`。
 - staging 目录 `.apm-build`，构建结束删除。
 - 只复制白名单文件（见 3.3）。
 - 目录 0755，文件 0644，脚本/`bin/nm` 0755。
